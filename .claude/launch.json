@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hairon-yac",
+      "runtimeExecutable": "/Users/haironchavez/Desktop/Proyectos 2026/LandigModelo/node_modules/.bin/next",
+      "runtimeArgs": ["dev"],
+      "port": 3000,
+      "cwd": "/Users/haironchavez/Desktop/Proyectos 2026/LandigModelo"
+    }
+  ]
+}
