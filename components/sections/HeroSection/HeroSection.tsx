@@ -137,7 +137,7 @@ export default function HeroSection({ candidate }: { candidate: Candidate }) {
       {/* ── Contenido principal ── */}
       <div
         ref={contentRef}
-        className="container relative pt-24 md:pt-28 pb-24 md:pb-32 flex flex-col gap-6 md:gap-7"
+        className="container relative pt-28 md:pt-32 pb-24 md:pb-32 flex flex-col gap-6 md:gap-7"
         style={{ zIndex: 2 }}
       >
         {/* Badge */}
@@ -156,7 +156,9 @@ export default function HeroSection({ candidate }: { candidate: Candidate }) {
             className="w-1.5 h-1.5 rounded-full shrink-0"
             style={{ background: "var(--color-secondary)", animation: "pulse-glow 2s ease-in-out infinite" }}
           />
-          {candidate.party} · {candidate.year}
+          <span className="hidden sm:inline">{candidate.party}</span>
+          <span className="sm:hidden">{candidate.partyAbbr}</span>
+          {" · "}{candidate.year}
         </span>
 
         {/* ── Foto mobile — retrato encima del headline ── */}

@@ -52,13 +52,16 @@ export default function Navigation({ candidate }: { candidate: Candidate }) {
   /* ── Estilos dinámicos ───────────────────────────────────────────────── */
   const headerStyle: React.CSSProperties = scrolled
     ? {
-        background: "rgba(10, 22, 40, 0.88)",
+        background: "rgba(10, 22, 40, 0.92)",
         backdropFilter: "blur(24px)",
         WebkitBackdropFilter: "blur(24px)",
         borderBottom: "1px solid rgba(255,255,255,0.07)",
         boxShadow: "0 4px 40px rgba(0,0,0,0.3)",
       }
-    : {};
+    : {
+        // Siempre hay fondo sutil en la navbar para separar del contenido del hero
+        background: "linear-gradient(to bottom, rgba(10,22,40,0.75) 0%, rgba(10,22,40,0) 100%)",
+      };
 
   return (
     <>
@@ -81,20 +84,22 @@ export default function Navigation({ candidate }: { candidate: Candidate }) {
         {/* ── Desktop / tablet-wide row ─────────────────────────────── */}
         <div
           className="container flex items-center justify-between"
-          style={{ height: scrolled ? "64px" : "80px", transition: "height 0.4s ease" }}
+          style={{ height: scrolled ? "60px" : "72px", transition: "height 0.4s ease" }}
         >
           {/* Logo */}
           <a
             href="#inicio"
             onClick={(e) => { e.preventDefault(); scrollTo("#inicio"); }}
             className="flex flex-col justify-center leading-none shrink-0 group"
-            style={{ gap: "2px" }}
+            style={{ gap: "1px" }}
           >
+            {/* Party abbr — oculto en mobile para no recargar */}
             <span
+              className="hidden sm:block"
               style={{
                 fontFamily: "var(--font-body-var)",
-                fontSize: "10px",
-                letterSpacing: "0.32em",
+                fontSize: "9px",
+                letterSpacing: "0.3em",
                 textTransform: "uppercase",
                 color: "var(--color-secondary)",
                 lineHeight: 1,
@@ -105,7 +110,8 @@ export default function Navigation({ candidate }: { candidate: Candidate }) {
             <span
               style={{
                 fontFamily: "var(--font-heading-var)",
-                fontSize: "clamp(1.5rem, 2vw, 1.875rem)",
+                /* Mobile: más pequeño para no ocupar tanto espacio */
+                fontSize: "clamp(1.25rem, 2vw, 1.75rem)",
                 letterSpacing: "-0.01em",
                 color: "#ffffff",
                 lineHeight: 1,
