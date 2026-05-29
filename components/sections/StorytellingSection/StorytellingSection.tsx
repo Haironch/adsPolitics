@@ -79,7 +79,7 @@ export default function StorytellingSection({ candidate }: { candidate: Candidat
           <h2 className="text-white" style={{ fontFamily: "var(--font-heading-var)" }}>
             El camino hasta aquí
           </h2>
-          <p className="mt-4 max-w-lg text-base" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-body-var)" }}>
+          <p className="mt-4 w-full max-w-sm md:max-w-lg text-base" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-body-var)" }}>
             Cada momento lo formó. Cada experiencia lo preparó para este instante.
           </p>
         </div>
@@ -138,8 +138,8 @@ export default function StorytellingSection({ candidate }: { candidate: Candidat
                 {/* En desktop: layout alternado. En mobile: todo a la derecha */}
                 <div
                   className={`
-                    ml-12 md:ml-0 w-full
-                    md:w-[44%]
+                    ml-12 flex-1 min-w-0
+                    md:flex-none md:ml-0 md:w-[44%]
                     ${i % 2 === 0
                       ? "md:mr-auto md:pr-14 md:text-right"
                       : "md:ml-auto md:pl-14"
