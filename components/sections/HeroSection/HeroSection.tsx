@@ -6,32 +6,33 @@ import { gsap } from "@/lib/gsap";
 import type { Candidate } from "@/config/candidate";
 
 export default function HeroSection({ candidate }: { candidate: Candidate }) {
-  const badgeRef   = useRef<HTMLSpanElement>(null);
-  const photoRef   = useRef<HTMLDivElement>(null);
-  const line1Ref   = useRef<HTMLDivElement>(null);
-  const line2Ref   = useRef<HTMLDivElement>(null);
-  const line3Ref   = useRef<HTMLDivElement>(null);
-  const subRef     = useRef<HTMLParagraphElement>(null);
-  const ctaRef     = useRef<HTMLDivElement>(null);
-  const scrollRef  = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const badgeRef      = useRef<HTMLSpanElement>(null);  // solo desktop
+  const mobileHeroRef = useRef<HTMLDivElement>(null);   // foto + info en mobile
+  const line1Ref      = useRef<HTMLDivElement>(null);
+  const line2Ref      = useRef<HTMLDivElement>(null);
+  const line3Ref      = useRef<HTMLDivElement>(null);
+  const subRef        = useRef<HTMLParagraphElement>(null);
+  const ctaRef        = useRef<HTMLDivElement>(null);
+  const scrollRef     = useRef<HTMLDivElement>(null);
+  const contentRef    = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const tl = gsap.timeline({ delay: 1.8 });
 
+    // Badge desktop + bloque mobile arrancan en paralelo
     tl.fromTo(badgeRef.current,
       { opacity: 0, y: 10 },
       { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }
     )
-    .fromTo(photoRef.current,
-      { opacity: 0, scale: 1.04 },
-      { opacity: 1, scale: 1, duration: 1.1, ease: "power3.out" },
-      "-=0.2"
+    .fromTo(mobileHeroRef.current,
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
+      "<"           // mismo instante que el badge
     )
     .fromTo([line1Ref.current, line2Ref.current, line3Ref.current],
       { yPercent: 115, opacity: 0 },
       { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.1, ease: "power4.out" },
-      "-=0.7"
+      "-=0.4"
     )
     .fromTo(subRef.current,
       { opacity: 0, y: 16 },
@@ -103,7 +104,6 @@ export default function HeroSection({ candidate }: { candidate: Candidate }) {
         style={{ width: "48%", zIndex: 1 }}
         aria-hidden
       >
-        {/* Gradiente izquierdo — fusiona foto con fondo */}
         <div
           className="absolute left-0 top-0 bottom-0 z-10 pointer-events-none"
           style={{
@@ -111,7 +111,6 @@ export default function HeroSection({ candidate }: { candidate: Candidate }) {
             background: "linear-gradient(to right, #0a1628 0%, rgba(10,22,40,0.7) 50%, transparent 100%)",
           }}
         />
-        {/* Gradiente inferior — sutil en desktop */}
         <div
           className="absolute bottom-0 left-0 right-0 z-10 pointer-events-none"
           style={{
@@ -119,7 +118,6 @@ export default function HeroSection({ candidate }: { candidate: Candidate }) {
             background: "linear-gradient(to top, #0a1628 0%, transparent 100%)",
           }}
         />
-        {/* Overlay de color sutil para mantener la atmósfera */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{ background: "rgba(10,22,40,0.18)", mixBlendMode: "multiply" }}
@@ -137,13 +135,96 @@ export default function HeroSection({ candidate }: { candidate: Candidate }) {
       {/* ── Contenido principal ── */}
       <div
         ref={contentRef}
-        className="container relative pt-28 md:pt-32 pb-24 md:pb-32 flex flex-col gap-6 md:gap-7"
+        className="container relative pt-28 md:pt-32 pb-24 md:pb-32 flex flex-col gap-5 md:gap-7"
         style={{ zIndex: 2 }}
       >
-        {/* Badge */}
+
+        {/* ── Mobile: foto + info en fila (oculto en md+) ── */}
+        <div
+          ref={mobileHeroRef}
+          className="md:hidden flex items-center gap-4 opacity-0"
+        >
+          {/* Retrato compacto */}
+          <div
+            className="relative rounded-xl overflow-hidden shrink-0"
+            style={{ width: "min(105px, 28vw)", aspectRatio: "3/4" }}
+          >
+            {/* Fade derecho — la foto se integra con el fondo */}
+            <div
+              className="absolute top-0 right-0 bottom-0 z-10 pointer-events-none"
+              style={{
+                width: "45%",
+                background: "linear-gradient(to left, #0a1628 0%, transparent 100%)",
+              }}
+            />
+            {/* Fade inferior */}
+            <div
+              className="absolute bottom-0 left-0 right-0 z-10 pointer-events-none"
+              style={{
+                height: "28%",
+                background: "linear-gradient(to top, #0a1628 0%, transparent 100%)",
+              }}
+            />
+            <Image
+              src={candidate.hero.candidateImage}
+              alt={candidate.name}
+              fill
+              priority
+              className="object-cover object-top"
+              sizes="105px"
+            />
+          </div>
+
+          {/* Panel de información */}
+          <div className="flex flex-col justify-center gap-2 min-w-0">
+            {/* Partido + año */}
+            <div className="flex items-center gap-2">
+              <span
+                className="w-1.5 h-1.5 rounded-full shrink-0"
+                style={{
+                  background: "var(--color-secondary)",
+                  animation: "pulse-glow 2s ease-in-out infinite",
+                }}
+              />
+              <span
+                className="text-[10px] tracking-[0.22em] uppercase"
+                style={{ color: "var(--color-secondary)", fontFamily: "var(--font-body-var)" }}
+              >
+                {candidate.partyAbbr} · {candidate.year}
+              </span>
+            </div>
+
+            {/* Nombre */}
+            <span
+              className="leading-none"
+              style={{
+                fontFamily: "var(--font-heading-var)",
+                fontSize: "clamp(1.4rem, 5.8vw, 1.7rem)",
+                color: "#ffffff",
+                letterSpacing: "-0.01em",
+              }}
+            >
+              {candidate.name}
+            </span>
+
+            {/* Cargo */}
+            <span
+              className="text-[11px] leading-snug"
+              style={{
+                color: "rgba(255,255,255,0.38)",
+                fontFamily: "var(--font-body-var)",
+                maxWidth: "160px",
+              }}
+            >
+              {candidate.title}
+            </span>
+          </div>
+        </div>
+
+        {/* ── Badge desktop (oculto en mobile) ── */}
         <span
           ref={badgeRef}
-          className="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full text-xs tracking-[0.18em] uppercase opacity-0"
+          className="hidden md:inline-flex items-center gap-2 self-start px-4 py-2 rounded-full text-xs tracking-[0.18em] uppercase opacity-0"
           style={{
             border: "1px solid rgba(200,169,81,0.35)",
             color: "var(--color-secondary)",
@@ -156,40 +237,12 @@ export default function HeroSection({ candidate }: { candidate: Candidate }) {
             className="w-1.5 h-1.5 rounded-full shrink-0"
             style={{ background: "var(--color-secondary)", animation: "pulse-glow 2s ease-in-out infinite" }}
           />
-          <span className="hidden sm:inline">{candidate.party}</span>
-          <span className="sm:hidden">{candidate.partyAbbr}</span>
-          {" · "}{candidate.year}
+          {candidate.party} · {candidate.year}
         </span>
 
-        {/* ── Foto mobile — retrato encima del headline ── */}
-        <div
-          ref={photoRef}
-          className="md:hidden relative mx-auto rounded-2xl overflow-hidden opacity-0"
-          style={{
-            width: "min(260px, 72vw)",
-            aspectRatio: "3/4",
-            boxShadow: "0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(200,169,81,0.15)",
-          }}
-        >
-          <div
-            className="absolute bottom-0 left-0 right-0 z-10 pointer-events-none"
-            style={{
-              height: "40%",
-              background: "linear-gradient(to top, #0a1628 0%, transparent 100%)",
-            }}
-          />
-          <Image
-            src={candidate.hero.candidateImage}
-            alt={candidate.name}
-            fill
-            priority
-            className="object-cover object-top"
-            sizes="260px"
-          />
-        </div>
-
-        {/* Headline */}
-        <div className="flex flex-col gap-0 leading-none" style={{ maxWidth: "55%" }}>
+        {/* ── Headline ── */}
+        {/* Mobile: ancho completo. Desktop: limitado al 55% para no tapar la foto */}
+        <div className="flex flex-col gap-0 leading-none w-full md:max-w-[55%]">
           {(["Guatemala", "merece", "más."] as const).map((word, i) => (
             <div key={word} className="overflow-hidden py-1">
               <div
@@ -209,12 +262,12 @@ export default function HeroSection({ candidate }: { candidate: Candidate }) {
           ))}
         </div>
 
-        {/* Subheadline */}
+        {/* ── Subheadline ── */}
+        {/* Mobile: ancho completo. Desktop: máximo 420px */}
         <p
           ref={subRef}
-          className="opacity-0"
+          className="opacity-0 w-full md:max-w-[420px]"
           style={{
-            maxWidth: "min(420px, 50%)",
             fontSize: "clamp(0.95rem, 1.4vw, 1.125rem)",
             lineHeight: 1.7,
             color: "rgba(255,255,255,0.6)",
@@ -224,7 +277,7 @@ export default function HeroSection({ candidate }: { candidate: Candidate }) {
           {candidate.hero.subheadline}
         </p>
 
-        {/* CTAs */}
+        {/* ── CTAs ── */}
         <div ref={ctaRef} className="flex flex-col sm:flex-row gap-3 mt-1">
           <a
             href={candidate.hero.cta.primary.href}
@@ -269,7 +322,7 @@ export default function HeroSection({ candidate }: { candidate: Candidate }) {
           </a>
         </div>
 
-        {/* Scroll indicator */}
+        {/* ── Scroll indicator ── */}
         <div
           ref={scrollRef}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0"
